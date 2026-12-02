@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep app views under the authenticated file-route layout and reusable feature views under `src/components/meell`; the public index is a data-free workspace preview until authorized.
+- Use a protected role table and verified-email allowlist for administrator access; never derive permissions from browser state or user-editable metadata.
+- Store media in the private library bucket and render expiring signed URLs; session material belongs only to the future independent connection service.
+- Use database aggregate RPCs for reporting and an atomic RPC for agent/version saves, so pagination cannot distort metrics and versions cannot diverge.
+- Keep future WhatsApp payload schemas and adapter contracts browser-safe with no credentials; do not ship an actual connection or AI adapter until requested.
